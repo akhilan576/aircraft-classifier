@@ -109,7 +109,7 @@ header h1{white-space:nowrap;font-size:clamp(14px,6vw,42px)}
   <button id="go" disabled>Classify</button>
   <button class="x" id="clr" aria-label="Remove photo">×</button>
 </div>
-<div class="veil" id="veil">Drop photo to identify</div>
+<div class="veil" id="veil">Drop a photo file — or drag one straight from Google Images</div>
 <script>
 // To use real photos, set a card image: add `img:"url(photo.jpg)"` to an entry below.
 const J=[
@@ -202,7 +202,33 @@ let dc=0;const veil=$('veil');
 document.addEventListener('dragenter',e=>{e.preventDefault();dc++;veil.classList.add('on')});
 document.addEventListener('dragleave',()=>{if(--dc<=0){dc=0;veil.classList.remove('on')}});
 document.addEventListener('dragover',e=>e.preventDefault());
-document.addEventListener('drop',e=>{e.preventDefault();dc=0;veil.classList.remove('on');const f=e.dataTransfer.files[0];if(f){const d=new DataTransfer();d.items.add(f);file.files=d.files;pick(f)}});
+// two kinds of drop: a file from disk, or an image dragged from a web page
+// (google images etc). web drags arrive as a URL, not a file -- fetch it via
+// the backend (/fetch-image converts to jpeg), then classify automatically.
+async function pickFromWebImage(url){
+  res.textContent='Fetching image from the web…';
+  try{
+    const r=await fetch('/fetch-image?url='+encodeURIComponent(url));
+    if(!r.ok) throw new Error('fetch failed');
+    const blob=await r.blob();
+    const f=new File([blob],'web-image.jpg',{type:'image/jpeg'});
+    const d=new DataTransfer();d.items.add(f);file.files=d.files;
+    pick(f);
+    if(!go.disabled) go.click();
+  }catch(e){res.textContent='Could not fetch that image. Download it first, then drop the file.'}
+}
+document.addEventListener('drop',e=>{
+  e.preventDefault();dc=0;veil.classList.remove('on');
+  const dt=e.dataTransfer;
+  const f=dt.files && dt.files[0];
+  if(f){const d=new DataTransfer();d.items.add(f);file.files=d.files;pick(f);return}
+  let url=(dt.getData('text/uri-list')||dt.getData('text/plain')||'').split('\n').map(s=>s.trim()).find(s=>/^https?:\/\//.test(s));
+  if(!url){
+    const html=dt.getData('text/html');
+    if(html){const doc=new DOMParser().parseFromString(html,'text/html');const img=doc.querySelector('img');if(img) url=img.src;}
+  }
+  if(url) pickFromWebImage(url);
+});
 $('clr').onclick=()=>{resetConfidence();file.value='';$('chip').classList.remove('show');st.querySelectorAll('.match').forEach(x=>x.classList.remove('match'));res.textContent=''};
 // Connect your model: POST the image to your endpoint; expect {id:"f22", confidence:0.93}
 go.onclick=async()=>{

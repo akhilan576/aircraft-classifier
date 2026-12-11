@@ -1,8 +1,10 @@
 # main page: upload a photo -> gatekeeper check -> classifier -> show result
 
-from functools import lru_cache
+import io
 import os
-from flask import Flask, request, render_template
+import urllib.request
+from functools import lru_cache
+from flask import Flask, request, render_template, send_file
 from PIL import Image, ImageOps
 import numpy as np
 from config import LABELS, MODELS, SIZE
@@ -47,6 +49,30 @@ def classifier():
 @app.errorhandler(413)
 def oversized(error):
     return page("Choose a file under 10 MB.",413)
+
+@app.route("/fetch-image", methods=["GET"])
+def fetch_image():
+    # lets people drag an image straight from google images: browser hands us
+    # the URL, we download + convert to jpeg here (avoids CORS + webp headaches).
+    # NOTE: demo-grade url fetch -- on a real public deployment lock this down
+    # (allowlist domains, block private IPs) or someone will abuse it as a proxy.
+    url = request.args.get("url", "")
+    if not url.startswith(("http://", "https://")):
+        return "bad url", 400
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = resp.read(10 * 1024 * 1024 + 1)
+        if len(data) > 10 * 1024 * 1024:
+            return "image too large", 400
+        with Image.open(io.BytesIO(data)) as image:
+            image = ImageOps.exif_transpose(image).convert("RGB")
+            out = io.BytesIO()
+            image.save(out, format="JPEG", quality=90)
+            out.seek(0)
+        return send_file(out, mimetype="image/jpeg")
+    except Exception:
+        return "could not fetch that image", 502
 
 @app.route("/",methods=["GET","POST"])
 def home():
