@@ -15,7 +15,7 @@ header{padding:18px 28px 14px;display:flex;align-items:baseline;gap:20px;flex-wr
 h1{margin:0;font:700 clamp(28px,4vw,46px)/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:.01em}
 header p{margin:0;color:var(--mute)}
 .stage{flex:1;min-height:0;display:flex;gap:6px;padding:0 6px}
-.art{position:absolute;inset:0;width:100%;height:100%;z-index:-2;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,center center);z-index:-2;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .card.open .art{transform:scale(1.07)}
 .card{--g:linear-gradient(160deg,#35506f,#121f33);position:relative;flex:1;min-width:0;overflow:hidden;border-radius:4px;background:var(--img,none) center/cover,var(--g);cursor:pointer;outline:none;transition:flex .6s cubic-bezier(.2,.8,.2,1),filter .4s;isolation:isolate}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,35%),rgba(255,255,255,.18),transparent 45%);opacity:0;transition:opacity .4s;z-index:-1}
@@ -113,25 +113,25 @@ header h1{white-space:nowrap;font-size:clamp(14px,6vw,42px)}
 <script>
 // To use real photos, set a card image: add `img:"url(photo.jpg)"` to an entry below.
 const J=[
-{id:"b2",n:"B-2 Spirit",r:"Stealth bomber",g:"linear-gradient(170deg,#c18a5c,#6a4a46 55%,#1c2740)",rot:0,
+{id:"b2",n:"B-2 Spirit",r:"Stealth bomber",pos:"center 34%",g:"linear-gradient(170deg,#c18a5c,#6a4a46 55%,#1c2740)",rot:0,
  p:"M100 30 L195 140 L170 150 L150 138 L130 150 L115 140 L100 150 L85 140 L70 150 L50 138 L30 150 L5 140 Z",
  f:[["Maker","Northrop Grumman"],["First flight","1989"],["Crew","2"],["Engines","4 × GE F118"]],
  s:[["Top speed","1,010 km/h",1010/2500],["Range","11,100 km",1],["Ceiling","15,200 m",15200/20000]],
  t:"Flying-wing design that carries nuclear and conventional payloads deep into defended airspace."},
-{id:"f15",n:"F-15 Eagle",r:"Air-superiority fighter",p:"M100 6 L107 44 L112 78 L178 146 L178 160 L116 142 L116 170 L134 182 L134 195 L100 188 L66 195 L66 182 L84 170 L84 142 L22 160 L22 146 L88 78 L93 44 Z",g:"linear-gradient(170deg,#3f8f8a,#3d6285 55%,#13233a)",rot:0,
+{id:"f15",n:"F-15 Eagle",r:"Air-superiority fighter",pos:"center 12%",p:"M100 6 L107 44 L112 78 L178 146 L178 160 L116 142 L116 170 L134 182 L134 195 L100 188 L66 195 L66 182 L84 170 L84 142 L22 160 L22 146 L88 78 L93 44 Z",g:"linear-gradient(170deg,#3f8f8a,#3d6285 55%,#13233a)",rot:0,
  f:[["Maker","McDonnell Douglas / Boeing"],["First flight","1972"],["Crew","1 (F-15C) / 2 (F-15E)"],["Engines","2 × P&W F100"]],
  s:[["Top speed","2,655 km/h",2655/2800],["Range","5,550 km",5550/11100],["Ceiling","20,000 m",1]],
  t:"Heavy air-superiority fighter with twin tails and a long undefeated combat record; the F-15E adds a strike role."},
-{id:"f16",n:"F-16 Fighting Falcon",r:"Multi-role fighter",g:"linear-gradient(170deg,#2c6bb8,#3a5f94 55%,#13233a)",rot:0,
+{id:"f16",n:"F-16 Fighting Falcon",r:"Multi-role fighter",pos:"center 20%",g:"linear-gradient(170deg,#2c6bb8,#3a5f94 55%,#13233a)",rot:0,
  p:"M100 8 L106 50 L110 90 L150 135 L150 148 L112 138 L112 172 L128 186 L128 194 L100 186 L72 194 L72 186 L88 172 L88 138 L50 148 L50 135 L90 90 L94 50 Z",
  f:[["Maker","General Dynamics / Lockheed Martin"],["First flight","1974"],["Crew","1"],["Engines","1 × F100 or F110"]],
  s:[["Top speed","2,120 km/h",2120/2500],["Range","4,220 km",4220/11100],["Ceiling","15,240 m",15240/20000]],
  t:"Lightweight single-engine fighter; over 4,600 built and flown by 25+ air forces."},
-{id:"f18",n:"F/A-18 Hornet family",r:"Carrier strike fighter",p:"M100 8 L108 48 L114 82 L168 138 L168 152 L116 146 L116 172 L132 184 L132 196 L100 188 L68 196 L68 184 L84 172 L84 146 L32 152 L32 138 L86 82 L92 48 Z",g:"linear-gradient(170deg,#5b7fa8,#42506d 55%,#141f33)",rot:0,
+{id:"f18",n:"F/A-18 Hornet family",r:"Carrier strike fighter",pos:"center 16%",p:"M100 8 L108 48 L114 82 L168 138 L168 152 L116 146 L116 172 L132 184 L132 196 L100 188 L68 196 L68 184 L84 172 L84 146 L32 152 L32 138 L86 82 L92 48 Z",g:"linear-gradient(170deg,#5b7fa8,#42506d 55%,#141f33)",rot:0,
  f:[["Maker","McDonnell Douglas / Boeing"],["First flight","1978"],["Crew","1 or 2"],["Engines","2 × GE F404 / F414"]],
  s:[["Top speed","1,915 km/h",1915/2500],["Range","3,330 km",3330/11100],["Ceiling","15,240 m",15240/20000]],
  t:"Carrier-capable multirole fighter in single- and two-seat versions, flown by the U.S. Navy and Marines."},
-{id:"ef2000",n:"Eurofighter Typhoon",r:"Multirole fighter",p:"M100 6 L106 40 L130 60 L118 66 L142 96 L184 156 L184 168 L114 158 L114 180 L130 190 L100 184 L70 190 L86 180 L86 158 L16 168 L16 156 L58 96 L82 66 L70 60 L94 40 Z",g:"linear-gradient(170deg,#8a9bb5,#4c6280 55%,#16243a)",rot:0,
+{id:"ef2000",n:"Eurofighter Typhoon",r:"Multirole fighter",pos:"center 29%",p:"M100 6 L106 40 L130 60 L118 66 L142 96 L184 156 L184 168 L114 158 L114 180 L130 190 L100 184 L70 190 L86 180 L86 158 L16 168 L16 156 L58 96 L82 66 L70 60 L94 40 Z",g:"linear-gradient(170deg,#8a9bb5,#4c6280 55%,#16243a)",rot:0,
  f:[["Maker","Eurofighter GmbH"],["First flight","1994"],["Crew","1"],["Engines","2 × Eurojet EJ200"]],
  s:[["Top speed","2,495 km/h",2495/2500],["Range","2,900 km",2900/11100],["Ceiling","19,812 m",19812/20000]],
  t:"Twin-engine canard-delta multirole fighter built by a four-nation European consortium."}
@@ -144,6 +144,7 @@ const st=document.getElementById('stage');
 J.forEach(j=>{
   const c=document.createElement('article');
   c.className='card';c.tabIndex=0;c.dataset.id=j.id;c.style.setProperty('--g',j.g);
+  if(j.pos) c.style.setProperty('--pos',j.pos); // focal point so the jet stays centred when the card expands
   
   c.innerHTML=`${art(j)}
   <div class="info"><h2 class="name">${j.n}</h2><p class="role">${j.r}</p><i class="rule"></i>
