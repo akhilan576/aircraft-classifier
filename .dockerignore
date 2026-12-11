@@ -1,0 +1,15 @@
+.git
+__pycache__/
+*.log
+*.keras
+*-models/
+!five-v17-models/
+five-v17-models/*
+!five-v17-models/aircraft.keras
+backups/
+five-v*-errors/
+audit_*.jpg
+audit_*.txt
+*_errors.jpg
+*_errors.txt
+panel_art_candidates.jpg

@@ -95,4 +95,5 @@ def home():
     return page(f"{label} \u00b7 Model confidence {score:.1%}", prediction=list(LABELS)[i])
 
 if __name__ == "__main__":
-    app.run()
+    # hosts (render/hf/etc) assign $PORT and expect 0.0.0.0, local default stays 5000
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")))
